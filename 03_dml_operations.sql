@@ -1,11 +1,13 @@
--- DML: INSERT, UPDATE, DELETE Examples
-INSERT INTO branches (br_id, br_name, city)
-VALUES (1, 'Colombo Main', 'Colombo'),
-       (2, 'Kandy City', 'Kandy');
+USE urbanmart_final;
 
-UPDATE products
+-- DML: INSERT, UPDATE, DELETE Examples
+INSERT INTO branch (branch_name, city)
+VALUES ('Colombo Main', 'Colombo'),
+       ('Kandy City', 'Kandy');
+
+UPDATE product
 SET stock_qty = stock_qty - 2
 WHERE product_id = 101 AND stock_qty >= 2;
 
-DELETE FROM sales_orders
-WHERE order_status = 'Cancelled' AND order_date < '2026-01-01';
+DELETE FROM sales_order
+WHERE status = 'Cancelled' AND order_date < '2026-01-01';
